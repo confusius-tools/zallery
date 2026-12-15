@@ -1,0 +1,90 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A deployment in progress finishes before the next one starts, so that the site is
+# never half published.
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # No `python-version`: uv takes the one of `.python-version`, as a local
+      # build does.
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.1.0
+
+      # The PyVista example draws off screen: VTK needs an OpenGL library, and a
+      # display to open its window on.
+      - name: Install system libraries for off-screen rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            xvfb \
+            libgl1 \
+            libglx-mesa0 \
+            libgl1-mesa-dri \
+            libegl1 \
+            libosmesa6 \
+            libxrender1
+
+      - name: Install dependencies
+        run: uv sync --locked --group docs
+
+      # Without a browser Zallery only warns, and the site would be published
+      # without its HTML thumbnails. The runner image has Chrome.
+      - name: Check that a browser is there for the HTML thumbnails
+        run: |
+          uv run --no-sync python - <<'PY'
+          from zallery.thumbnail import find_browser
+
+          browser = find_browser()
+          print(f"Browser for the HTML thumbnails: {browser}")
+          raise SystemExit(browser is None)
+          PY
+
+      # An example that raises fails the build, unless its cell is tagged
+      # `raises-exception`.
+      - name: Build the example gallery
+        run: xvfb-run -a uv run --no-sync zallery --abort-on-error
+
+      - name: Build the site
+        run: uv run --no-sync zensical build --strict
+
+      - name: Upload the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  # The site is served under the domain of the organization site: this repository
+  # has no custom domain of its own.
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
