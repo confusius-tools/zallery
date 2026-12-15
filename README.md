@@ -107,25 +107,25 @@ zallery path/to/example_1.py path/to/example_2.py
 
 The user guide has one page for each topic:
 
-- [Writing examples](https://zallery.confusius.tools/user-guide/writing-examples/):
+- [Writing examples](https://confusius.tools/zallery/user-guide/writing-examples/):
   Syntax, tips and tricks to write and render your first example.
-- [Light and dark figures](https://zallery.confusius.tools/user-guide/light-and-dark-figures/):
+- [Light and dark figures](https://confusius.tools/zallery/user-guide/light-and-dark-figures/):
   how an output gets a light look and a dark look from one run.
-- [Integrations](https://zallery.confusius.tools/user-guide/integrations/):
+- [Integrations](https://confusius.tools/zallery/user-guide/integrations/):
   the classes that say what changes between the two color schemes, and how to write one.
-- [Matplotlib figures](https://zallery.confusius.tools/user-guide/matplotlib-figures/):
+- [Matplotlib figures](https://confusius.tools/zallery/user-guide/matplotlib-figures/):
   the colors, colormaps and palettes of each color scheme, and how to change them.
-- [Plotly figures](https://zallery.confusius.tools/user-guide/plotly-figures/):
+- [Plotly figures](https://confusius.tools/zallery/user-guide/plotly-figures/):
   interactive figures in both color schemes.
-- [PyVista plots](https://zallery.confusius.tools/user-guide/pyvista-plots/):
+- [PyVista plots](https://confusius.tools/zallery/user-guide/pyvista-plots/):
   pictures, GIFs and interactive scenes.
-- [HTML thumbnails](https://zallery.confusius.tools/user-guide/html-thumbnails/):
+- [HTML thumbnails](https://confusius.tools/zallery/user-guide/html-thumbnails/):
   an HTML output or a plotly figure on the index card.
-- [API references](https://zallery.confusius.tools/user-guide/api-references/):
+- [API references](https://confusius.tools/zallery/user-guide/api-references/):
   links from an example to the API documentation of what it uses, and back.
-- [Configuration](https://zallery.confusius.tools/user-guide/configuration/):
+- [Configuration](https://confusius.tools/zallery/user-guide/configuration/):
   the keys of `[tool.zallery]`, the Binder badges and the cache.
-- [Zensical integration](https://zallery.confusius.tools/user-guide/zensical-integration/):
+- [Zensical integration](https://confusius.tools/zallery/user-guide/zensical-integration/):
   what the site has to provide.
 
 ## Development
