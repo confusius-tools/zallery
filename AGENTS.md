@@ -49,6 +49,12 @@ strict build fails. `api_references` is on for this gallery, so an example that
 uses Zallery's own classes links to their reference, which lists it back.
 While `zensical serve` runs, a `zensical build` fails to clean `site/`: check a
 build in a copy of the tree.
+`docs.yml` builds the gallery and the site on every push and pull request, and
+deploys a push to `main` to GitHub Pages, at <https://confusius.tools/zallery/>.
+That address is the `site_url` and the base of the user guide links of the README
+(the PyPI page keeps them as released). The domain belongs to the organization
+site, `confusius-tools.github.io`, and GitHub serves this site under it: set no
+custom domain in the Pages settings of this repository.
 `binder/Dockerfile` is the environment mybinder.org builds for the Binder badges
 of the example pages; it installs the `docs` group.
 Libraries only the examples import (pandas, xarray, plotly, pyvista, trame-pyvista,

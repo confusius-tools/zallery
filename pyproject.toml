@@ -35,7 +35,7 @@ dependencies = [
 ]
 
 [project.urls]
-Documentation = "https://zallery.confusius.tools/"
+Documentation = "https://confusius.tools/zallery/"
 Repository = "https://github.com/confusius-tools/zallery"
 Issues = "https://github.com/confusius-tools/zallery/issues"
 
