@@ -88,19 +88,20 @@ features = [
 [project.theme.icon]
 repo = "fontawesome/brands/github"
 
-[[project.theme.palette]]
-scheme = "default"
-primary = "custom"
-accent = "custom"
-toggle.icon = "lucide/sun"
-toggle.name = "Switch to dark mode"
-
+# The first palette is the one a new visitor gets.
 [[project.theme.palette]]
 scheme = "slate"
 primary = "custom"
 accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
 
 # What Zallery's pages need: grids and buttons (attr_list, md_in_html), collapsed
 # code cells (admonition, details), fenced code inside those (superfences).
