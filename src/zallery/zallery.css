@@ -158,6 +158,24 @@
   overflow-x: auto;
 }
 
+/* Rich prints a block with `white-space:pre` in its inline style, so a long line
+   scrolls. Wrap it instead, also in a word with no place to break, such as a URL. The
+   inline `font-family:Menlo` tells the block apart from the other HTML outputs. */
+.gallery-rich-output [style*="Menlo"] {
+  font-family: var(--md-code-font-family) !important;
+  letter-spacing: normal;
+  white-space: pre-wrap !important;
+  overflow-x: hidden !important;
+  overflow-wrap: anywhere;
+}
+
+/* A table that Rich draws scrolls: wrapped, its borders would come apart. */
+.gallery-rich-output pre.gallery-rich-table {
+  white-space: pre !important;
+  overflow-x: auto !important;
+  overflow-wrap: normal;
+}
+
 /* pandas' `DataFrame._repr_html_()` emits `<table border="1" class="dataframe">`
    with only a tiny scoped <style>; without notebook CSS the `border="1"` renders
    as a fully-bordered table. Restyle `.dataframe` tables to match the notebook

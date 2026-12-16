@@ -37,6 +37,7 @@ The stylesheet of Zallery does these things:
   thumbnail on hover.
 - It tells the output of a cell apart from its code.
 - It gives a pandas table the look of a notebook table.
+- It wraps the long lines of a text that Rich prints. A Rich table scrolls.
 
 To change a style, write a rule for the same class in the stylesheet of the site. The
 rule of the site wins, because its stylesheet comes after the stylesheet of Zallery.
@@ -49,6 +50,7 @@ Zallery writes these classes:
 | `gallery-api-cards` | The cards of the examples under an API object: see [API references](api-references.md). |
 | `gallery-output` | A plain-text output of a cell. |
 | `gallery-rich-output` | An HTML output of a cell. |
+| `gallery-rich-table` | A table that Rich prints. |
 | `gallery-html-light`, `gallery-html-dark` | An HTML output that has a variant for each color scheme. |
 | `gallery-plotly` | A plotly figure. |
 | `gallery-scene` | A PyVista scene. |

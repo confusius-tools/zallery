@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from importlib.resources import files
 from pathlib import Path
 
 import nbformat
@@ -114,6 +115,9 @@ def test_rich_tables_are_marked_without_affecting_citations(
     markdown = md_path.read_text(encoding="utf-8")
     assert ('class="gallery-rich-table"' in markdown) is is_table
     assert text in markdown
+    stylesheet = files("zallery").joinpath("zallery.css").read_text(encoding="utf-8")
+    assert "pre.gallery-rich-table {" in stylesheet
+    assert '[style*="Menlo"] {' in stylesheet
 
 
 def test_error_traceback_is_rendered_without_ansi_colors(tmp_path: Path) -> None:
