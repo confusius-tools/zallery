@@ -17,7 +17,8 @@ The [index page](../examples/) of the gallery is generated from the examples' ti
 first paragraphs and thumbnails. A leading numeric prefix (`01_io/`, `02_first.py`)
 orders sections and examples and is stripped from the built names.
 
-!!! warning "Files and folders starting with `_` are skipped"
+!!! warning
+    Files and folders starting with `_` are skipped
 
 ## Section content
 
@@ -55,8 +56,8 @@ With the `navigation.indexes` feature of the theme, these rules apply:
 - If the front matter of `_section.md` has an `icon`, such as `icon: lucide/chart-spline`,
   the section shows this icon in the navigation.
 
-An example cannot have the name `index.py`, because its page would be the page of the
-section.
+!!! warning
+    An example cannot have the name `index.py`, because its page would be the page of the section.
 
 ## Example title
 
