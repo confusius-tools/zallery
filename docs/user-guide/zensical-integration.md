@@ -38,6 +38,7 @@ The stylesheet of Zallery does these things:
 - It tells the output of a cell apart from its code.
 - It gives a pandas table the look of a notebook table.
 - It wraps the long lines of a text that Rich prints. A Rich table scrolls.
+- It gives the box of a scikit-learn estimator the colors of the color scheme.
 
 To change a style, write a rule for the same class in the stylesheet of the site. The
 rule of the site wins, because its stylesheet comes after the stylesheet of Zallery.
@@ -57,7 +58,8 @@ Zallery writes these classes:
 | `gallery-binder`, `gallery-download` | The Binder badge and the two download badges. |
 | `gallery-api` | The list of [API references](api-references.md) of an example. |
 
-The stylesheet has no rule for the outputs of scikit-learn. The
-[ConfUSIus stylesheet](https://github.com/confusius-tools/confusius/blob/main/docs/stylesheets/extra.css)
-styles them. xarray views need no site styles: Zallery adapts them to the color scheme
-itself.
+The box of a scikit-learn estimator takes its colors from the `--sklearn-color-*`
+variables of scikit-learn. To change one, set it with `!important` on
+`.gallery-rich-output .sk-top-container`, for each color scheme.
+
+xarray views need no site styles: Zallery adapts them to the color scheme itself.

@@ -120,6 +120,28 @@ def test_rich_tables_are_marked_without_affecting_citations(
     assert '[style*="Menlo"] {' in stylesheet
 
 
+def test_the_stylesheet_colors_scikit_learn_boxes_for_both_schemes() -> None:
+    """scikit-learn colors its box from variables it sets for one scheme only."""
+    stylesheet = files("zallery").joinpath("zallery.css").read_text(encoding="utf-8")
+    variables = {}
+    for scheme in ("default", "slate"):
+        rule = re.search(
+            rf'\[data-md-color-scheme="{scheme}"\]\s+\.gallery-rich-output\s+'
+            r"\.sk-top-container\s*\{(.*?)\}",
+            stylesheet,
+            flags=re.DOTALL,
+        )
+        assert rule is not None
+        declarations = re.findall(r"(--sklearn-color-[\w-]+):\s*([^;]+);", rule[1])
+        # Without `!important`, the id selector of scikit-learn up to 1.8 wins.
+        assert all(value.endswith(" !important") for _, value in declarations)
+        variables[scheme] = dict(declarations)
+    assert variables["default"].keys() == variables["slate"].keys()
+    assert "--sklearn-color-text" in variables["slate"]
+    assert "--sklearn-color-fitted-level-0" in variables["slate"]
+    assert variables["default"] != variables["slate"]
+
+
 def test_error_traceback_is_rendered_without_ansi_colors(tmp_path: Path) -> None:
     nb = _make_nb()
     nb.cells[1].outputs = [

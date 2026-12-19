@@ -249,3 +249,78 @@
   tr:hover {
   background: var(--md-default-fg-color--lightest);
 }
+
+/* The box scikit-learn draws for an estimator has its own style sheet, which picks a
+   theme from the system or once at load, so it does not follow the palette toggle, and
+   has light box colors in both themes. Set all of its color variables for each scheme.
+   `!important` is for scikit-learn up to 1.8, which sets them on the id of the box.
+
+   Level 0 is the background of a box and level 3 its accent. The two swap on hover, so
+   each pair has to contrast both ways. Orange is an estimator that is not fitted, blue
+   a fitted one. */
+[data-md-color-scheme="default"] .gallery-rich-output .sk-top-container {
+  --sklearn-color-text: rgba(0, 0, 0, 1) !important;
+  --sklearn-color-text-muted: rgba(0, 0, 0, 0.62) !important;
+  --sklearn-color-text-on-default-background: rgba(0, 0, 0, 1) !important;
+  --sklearn-color-line: rgba(0, 0, 0, 0.42) !important;
+  --sklearn-color-background: #fff !important;
+  --sklearn-color-border-box: rgba(0, 0, 0, 0.85) !important;
+  --sklearn-color-icon: #696969 !important;
+  --sklearn-color-unfitted-level-0: #fff5e6 !important;
+  --sklearn-color-unfitted-level-1: #f6e4d2 !important;
+  --sklearn-color-unfitted-level-2: #ffe0b3 !important;
+  --sklearn-color-unfitted-level-3: chocolate !important;
+  --sklearn-color-fitted-level-0: #f0f8ff !important;
+  --sklearn-color-fitted-level-1: #d4ebff !important;
+  --sklearn-color-fitted-level-2: #b3dbfd !important;
+  --sklearn-color-fitted-level-3: cornflowerblue !important;
+}
+
+/* The neutral grays are those of `zallery.integration.xarray.Xarray.variables`, so the
+   box and an xarray view look alike. */
+[data-md-color-scheme="slate"] .gallery-rich-output .sk-top-container {
+  --sklearn-color-text: rgba(255, 255, 255, 0.95) !important;
+  --sklearn-color-text-muted: rgba(255, 255, 255, 0.68) !important;
+  --sklearn-color-text-on-default-background: rgba(255, 255, 255, 0.95) !important;
+  --sklearn-color-line: rgba(255, 255, 255, 0.45) !important;
+  --sklearn-color-background: #111720 !important;
+  --sklearn-color-border-box: rgba(255, 255, 255, 0.85) !important;
+  --sklearn-color-icon: rgba(255, 255, 255, 0.6) !important;
+  --sklearn-color-unfitted-level-0: #2a2119 !important;
+  --sklearn-color-unfitted-level-1: #3a2e21 !important;
+  --sklearn-color-unfitted-level-2: #4b3a29 !important;
+  --sklearn-color-unfitted-level-3: #e2903f !important;
+  --sklearn-color-fitted-level-0: #141e2b !important;
+  --sklearn-color-fitted-level-1: #1c2b3e !important;
+  --sklearn-color-fitted-level-2: #253850 !important;
+  --sklearn-color-fitted-level-3: #7aa7f0 !important;
+}
+
+/* The tables in the box (parameters, fitted attributes, features) have black text on
+   white rows, whatever the theme. Give them the rows of a pandas table. A parameter
+   that the example set keeps the orange text of scikit-learn. */
+[data-md-color-scheme="slate"] .gallery-rich-output .sk-top-container tr:nth-child(odd) {
+  background-color: #1d2533;
+}
+
+[data-md-color-scheme="slate"] .gallery-rich-output .sk-top-container tr:nth-child(even) {
+  background-color: #161d29;
+}
+
+[data-md-color-scheme="slate"] .gallery-rich-output .sk-top-container tr:hover td {
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+[data-md-color-scheme="slate"] .gallery-rich-output .sk-top-container tr:not(.user-set) :is(td, th) {
+  color: var(--sklearn-color-text);
+}
+
+/* The copy icon is a black picture. */
+[data-md-color-scheme="slate"] .gallery-rich-output .sk-top-container .copy-paste-icon {
+  filter: invert(1);
+}
+
+/* The box is an inline block: center it as the pandas tables are. */
+.gallery-rich-output .sk-top-container {
+  text-align: center;
+}
