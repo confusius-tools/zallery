@@ -27,7 +27,7 @@ jobs:
       # No `python-version`: uv takes the one of `.python-version`, as a local
       # build does.
       - name: Install uv
-        uses: astral-sh/setup-uv@v8.1.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       # The PyVista example draws off screen: VTK needs an OpenGL library, and a
       # display to open its window on.
